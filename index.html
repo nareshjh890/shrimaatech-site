@@ -1,12 +1,182 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shrimaatech</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrimaa Tech | Websites and software built to be secure</title>
+<meta name="description" content="Shrimaa Tech builds fast, secure websites, web apps and AI automations for small businesses and startups in India.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312306b'/%3E%3Cpath d='M20 24h24M20 32h16M20 40h24' stroke='%23f2b134' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --blue:#12306b; --blue-deep:#0c2250; --line:rgba(255,255,255,.14);
+  --paper:#f4f6fb; --ink:#16213a; --muted:#4d5a75; --rule:#d5dbe8;
+  --amber:#f2b134; --amber-ink:#2b1d00;
+  --sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.0625rem}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--amber-ink);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* Hero with blueprint grid */
+.hero{background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px,
+  var(--blue);
+  color:#fff;padding-bottom:5.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav a{text-decoration:none;font-size:.97rem}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-block;background:var(--amber);color:var(--amber-ink);font-weight:700;padding:.8rem 1.4rem;border-radius:6px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center;padding-top:4.5rem}
+h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 1.4rem;font-weight:800}
+.lead{font-size:1.2rem;max-width:34rem;color:#d6e0f5;margin:0 0 2rem}
+.panel{background:var(--blue-deep);border:1px solid var(--line);border-radius:8px;padding:1.5rem;font-family:var(--mono);font-size:.92rem}
+.panel h2{font-family:var(--sans);font-size:1rem;margin:0 0 1rem;font-weight:700;color:#fff}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:.7rem 0;border-top:1px solid var(--line);color:#d6e0f5;display:flex;gap:.8rem}
+.panel li::before{content:"\2713";color:var(--amber);font-weight:700}
+
+/* Sections */
+section{padding:5rem 0}
+h2.title{font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.025em;line-height:1.15;margin:0 0 .8rem}
+.intro{color:var(--muted);max-width:38rem;margin:0 0 2.8rem}
+.services{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:2rem;padding:1.7rem 0;border-bottom:1px solid var(--rule)}
+.row h3{margin:0;font-size:1.3rem;letter-spacing:-.015em}
+.row p{margin:0;color:var(--muted);max-width:40rem}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.steps li{counter-increment:s;border-top:4px solid var(--blue);padding-top:1rem}
+.steps li::before{content:"Step " counter(s);display:block;font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-bottom:.4rem}
+.steps h3{margin:0 0 .4rem;font-size:1.15rem}
+.steps p{margin:0;color:var(--muted);font-size:.98rem}
+.alt{background:#e7ecf6}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.about p{margin:0 0 1rem;color:var(--muted)}
+.contact{background:var(--blue);color:#fff;text-align:left}
+.contact .title{color:#fff}
+.mail{display:inline-block;font-size:clamp(1.4rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.02em;color:var(--amber);text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
+.contact p{color:#d6e0f5;max-width:34rem}
+footer{background:var(--blue-deep);color:#aebbd8;padding:1.6rem 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hero-grid,.about{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:.5rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .nav ul li:not(:last-child){display:none}
+  section{padding:3.5rem 0}
+}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
-  <h1>Shrimaatech</h1>
-  <p>Website coming soon.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" id="top">Shrimaa Tech</a>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="btn" href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Websites and software that are secure from the first line.</h1>
+        <p class="lead">We design and build fast websites, web apps and AI automations for small businesses and startups, and we check the security before anything goes live.</p>
+        <a class="btn" href="#contact">Start a project</a>
+      </div>
+      <aside class="panel" aria-label="What every project includes">
+        <h2>Every project ships with</h2>
+        <ul>
+          <li>HTTPS on your own domain</li>
+          <li>Business email that lands in the inbox</li>
+          <li>Input checks and safe defaults</li>
+          <li>A plain-language handover guide</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="services">
+    <div class="wrap">
+      <h2 class="title">What we build</h2>
+      <p class="intro">Three things we do well. Tell us which one you need, or describe the problem and we will suggest the right fit.</p>
+      <div class="services">
+        <div class="row">
+          <h3>Websites and web apps</h3>
+          <p>Business sites, landing pages and custom web apps that load quickly, work on every phone and are easy to update.</p>
+        </div>
+        <div class="row">
+          <h3>Security checks</h3>
+          <p>A hands-on review of your site or app for common weaknesses such as weak logins, exposed keys and unsafe forms, with a clear list of fixes.</p>
+        </div>
+        <div class="row">
+          <h3>AI automation</h3>
+          <p>Small AI assistants and workflows that take over repetitive work like answering common questions, sorting messages and preparing reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <h2 class="title">How we work</h2>
+      <p class="intro">A simple process, so you always know what happens next.</p>
+      <ol class="steps">
+        <li><h3>Talk</h3><p>We listen to what you need and agree on scope, timeline and price.</p></li>
+        <li><h3>Design</h3><p>You see the layout and content before we write the final code.</p></li>
+        <li><h3>Build and test</h3><p>We build it, then test speed, mobile layout and security.</p></li>
+        <li><h3>Launch and hand over</h3><p>We go live, and you get a guide to manage it yourself.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="title">A small team that answers you directly</h2>
+      </div>
+      <div>
+        <p>Shrimaa Tech is an independent studio based in India. You work with the person who builds your project, not a chain of account managers.</p>
+        <p>Our background is in software development and cybersecurity, so we think about how a site can be attacked while we are still designing it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 class="title">Tell us what you need</h2>
+      <p>Send a short message about your project. We usually reply within one working day.</p>
+      <a class="mail" href="mailto:nareshkr@shrimaatech.in">nareshkr@shrimaatech.in</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Shrimaa Tech</span>
+    <span>shrimaatech.in</span>
+  </div>
+</footer>
 </body>
 </html>

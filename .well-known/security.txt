@@ -1,0 +1,4 @@
+Contact: mailto:nareshkr@shrimaatech.in
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://shrimaatech.in/.well-known/security.txt
